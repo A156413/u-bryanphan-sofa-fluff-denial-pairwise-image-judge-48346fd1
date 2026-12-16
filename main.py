@@ -253,6 +253,18 @@ def sofa(cv):
     cv.blob(196, 842, 128, 62, light, outline=6, wobble=0.14, seed=11,
             rot=-0.1)
     cv.blob(214, 830, 66, 34, (24, 62, 68), wobble=0.4, seed=12, rot=-0.1)
+    # the emptied cushion cover, draped deflated over the left arm like a
+    # shed skin, zipper gaping -- Exhibit B
+    cv.poly([(118, 512), (196, 478), (238, 520), (226, 664), (186, 700),
+             (150, 652), (128, 700), (104, 640)], light)
+    cv.path([(118, 512), (196, 478), (238, 520), (226, 664), (186, 700),
+             (150, 652), (128, 700), (104, 640)], 6, INK, close=True)
+    for i in range(7):  # zipper teeth down the drape
+        zy = 540 + i * 20
+        cv.line(168, zy, 184, zy + 8, 5, (220, 224, 232))
+        cv.line(184, zy, 168, zy + 8, 5, (220, 224, 232))
+    cv.ellipse(176, 528, 10, 14, (170, 180, 196))  # zipper pull
+    cv.arc(176, 528, 10, 14, 0, 6.29, 4, INK)
     puff(cv, 200, 812, 44, seed=120)
     puff(cv, 262, 838, 36, seed=121)
     puff(cv, 140, 846, 34, seed=122)
@@ -266,6 +278,8 @@ def dog(cv):
     cv.blob(770, 846, 104, 32, gold, wobble=0.2, seed=22, rot=-0.32)
     for i in range(3):
         cv.arc(724 + i * 44, 838 - i * 16, 34, 16, 3.4, 5.6, 5, deep)
+    for r_ in (46, 72):  # tail-wag motion arcs: thrilled, not guilty
+        cv.arc(806, 800, r_, r_ * 0.62, -0.9, 0.5, 6, (196, 150, 104))
     # haunches
     cv.blob(356, 812, 104, 118, gold, outline=7, wobble=0.1, seed=23)
     cv.blob(668, 812, 104, 118, gold, outline=7, wobble=0.1, seed=24)
@@ -278,7 +292,7 @@ def dog(cv):
         cv.arc(470 + (i % 2) * 84, 640 + i * 62, 40, 24, 0.3, 2.8, 5,
                (236, 196, 130))
     # front legs planted straight and proper, like a good boy
-    for lx in (446, 578):
+    for lx in (446,):
         cv.rrect(lx - 34, 724, 68, 196, 32, gold, outline=6)
         cv.ellipse(lx, 924, 52, 30, cream)
         cv.path([(lx - 52, 924), (lx - 40, 898), (lx + 40, 898),
@@ -286,6 +300,14 @@ def dog(cv):
                 close=True)
         for tx in (-18, 18):
             cv.line(lx + tx, 916, lx + tx, 940, 5, INK)
+    # right foreleg raised paw-out in a solemn oath: "I swear, not me."
+    cv.line(600, 780, 692, 668, 80, INK)    # outlined leg, darker than torso
+    cv.line(600, 780, 692, 668, 64, (240, 184, 102))
+    cv.ellipse(716, 632, 56, 62, cream)               # paw facing viewer
+    cv.arc(716, 632, 56, 62, 0, 6.29, 7, INK)
+    cv.ellipse(716, 656, 24, 19, (232, 138, 138))     # main pad
+    for tx, ty in ((-34, 606), (-12, 592), (12, 592), (34, 606)):
+        cv.ellipse(716 + tx, ty, 10, 13, (232, 138, 138))  # toe beans
     # hind paws peeking out at the sides
     for px, flip in ((300, -1), (724, 1)):
         cv.ellipse(px, 930, 62, 30, cream)
@@ -305,6 +327,8 @@ def dog(cv):
     # cheek fluff
     cv.blob(392, 486, 62, 54, cream, wobble=0.22, seed=37)
     cv.blob(632, 486, 62, 54, cream, wobble=0.22, seed=38)
+    cv.ellipse(414, 500, 30, 17, (246, 176, 150))  # blush: caught, glowing
+    cv.ellipse(610, 500, 30, 17, (246, 176, 150))
     # muzzle
     cv.blob(512, 486, 92, 66, cream, outline=6, wobble=0.08, seed=39)
     cv.ellipse(512, 452, 42, 30, (58, 38, 34))          # nose
@@ -314,6 +338,9 @@ def dog(cv):
     cv.arc(486, 492, 30, 20, 0.2, 2.4, 7, INK)
     cv.arc(540, 490, 30, 22, 0.7, 3.0, 7, INK)
     cv.line(566, 498, 584, 486, 7, INK)
+    # tiny tongue tip poking out the other corner, concentrating hard
+    cv.blob(452, 512, 17, 22, (240, 128, 140), outline=5, wobble=0.1, seed=41)
+    cv.line(452, 498, 452, 524, 4, (206, 92, 108))
     # eyes glancing sideways, away from the evidence
     for ex in (448, 576):
         cv.ellipse(ex, 392, 30, 34, (255, 252, 246))
@@ -322,8 +349,8 @@ def dog(cv):
         cv.ellipse(ex - 18, 377, 5, 6, (255, 255, 255))
         cv.arc(ex, 366, 32, 20, 3.5, 5.9, 8, INK)       # heavy innocent lid
     # eyebrows raised to maximum innocence
-    cv.arc(448, 330, 40, 22, 3.6, 5.8, 9, deep)
-    cv.arc(576, 330, 40, 22, 3.6, 5.8, 9, deep)
+    cv.arc(448, 318, 40, 22, 3.6, 5.8, 9, deep)   # one brow higher: who, ME?
+    cv.arc(576, 338, 40, 22, 3.6, 5.8, 9, deep)
     # forehead wrinkles of concern (for the sofa, obviously)
     cv.arc(512, 318, 52, 20, 3.7, 5.7, 5, deep)
     cv.poly([(578, 500), (624, 486), (612, 528), (584, 524)], (52, 128, 132))
@@ -334,8 +361,19 @@ def dog(cv):
     cv.ellipse(512, 592, 24, 24, (246, 196, 84))
     cv.arc(512, 592, 24, 24, 0, 6.29, 5, INK)
     cv.ellipse(512, 592, 9, 9, (214, 158, 52))
-    # evidence: a puff of fluff worn as a hat, one stuck to an ear
-    puff(cv, 512, 252, 46, seed=140)
+    # evidence: a puff of fluff worn as a hat, under the halo
+    puff(cv, 428, 262, 40, seed=140)
+    # a tilted angel halo, worn with total sincerity, plus proud sparkles
+    cv.arc(524, 240, 96, 23, 0, 6.29, 19, (198, 140, 44))
+    cv.arc(524, 240, 96, 23, 0, 6.29, 12, (252, 214, 110))
+    cv.arc(524, 234, 96, 23, 3.4, 5.6, 5, (255, 240, 180))
+    for sx, sy, sr in ((372, 212, 17), (664, 196, 14), (700, 282, 11)):
+        cv.poly([(sx, sy - sr), (sx + sr * 0.28, sy - sr * 0.28),
+                 (sx + sr, sy), (sx + sr * 0.28, sy + sr * 0.28),
+                 (sx, sy + sr), (sx - sr * 0.28, sy + sr * 0.28),
+                 (sx - sr, sy), (sx - sr * 0.28, sy - sr * 0.28)],
+                (250, 204, 92))
+    puff(cv, 556, 436, 17, seed=143)  # one wisp still stuck to the nose
     puff(cv, 650, 330, 30, seed=141)
     puff(cv, 408, 566, 26, seed=142)
 
